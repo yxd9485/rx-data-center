@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_package = "com.rxzh.data.dto.kuaishou";
+option java_outer_classname = "RtaResponseClass";
+
+message RtaResponse {
+  int32 status_code = 1; // 服务状态码，正常:0，异常:非0
+  repeated PromotionResult promotion_result = 2;
+
+  message PromotionResult {
+    string promotion_type = 1; //对应RtaRequest.promotion_type
+    bool accept = 2; //true:选择该流量，可以参与竞价
+  }
+}
+
+

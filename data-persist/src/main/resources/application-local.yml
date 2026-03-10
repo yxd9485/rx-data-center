@@ -1,0 +1,18 @@
+# 数据库配置
+spring:
+  datasource:
+    hikari:
+      demo:
+        test:
+          pool-name: DEMO-Pool
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          jdbc-url: jdbc:mysql://47.96.18.159:3306/rx_data_dev?useUnicode=true&characterEncoding=utf8&useSSL=false
+          username: root
+          password: rxkj9999
+
+
+logging:
+  level:
+    root: debug
+    org:
+      springframework: info

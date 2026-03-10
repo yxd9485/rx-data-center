@@ -1,0 +1,789 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rxzh.data.persist.dao.rx.data.mapper.ext.OppoAdReportDayExtMapper">
+
+    <sql id="Insert_Column_List">
+        ftime, owner_id, owner_name, ad_group_id, ad_group_name, ad_id, ad_name,
+        app_id, app_name, click, click_price, click_rate, convert_active,
+        convert_active_price, convert_app_credit, convert_app_credit_price,
+        convert_app_custom, convert_app_custom_price, convert_app_order,
+        convert_app_order_price, convert_app_pay, convert_app_pay_price,
+        convert_dp, convert_dp_price, convert_register, convert_register_price,
+        convert_retention, convert_retention_price, cost, download, download_price,
+        download_rate, dp_app_order_nums, dp_app_order_price,
+        dp_convert_activation_nums,
+        dp_convert_activation_price, dp_convert_register_nums,
+        dp_convert_register_price,
+        dp_ud_convert_nums, dp_ud_convert_price, ecpm, expose, extension_flow,
+        extension_type, flow_scene, form_cnt, form_price, global_spec_id,
+        plan_id, plan_name, quick_app_pay, quick_app_pay_price, convert_retention_rate,
+        quick_app_act_num, quick_app_act_cost, form_price_rate, form_key_act_nums,
+        form_key_act_price, effect_consult_nums, effect_consult_price,
+        wechat_focus_nums, wechat_focus_price, web_page_buy_nums, web_page_buy_price,
+        call_up_nums, call_up_price, qapp_quick_lnk_nums, qapp_quick_lnk_price,
+        dp_convert_retention_nums, dp_convert_retention_price, wechat_game_register,
+        wechat_game_register_price, wechat_game_pay, wechat_game_pay_price,
+        pay_nums, pay_per_price, wechat_game_pay_cost, first_pay_num,
+        wechat_game_roi1, convert_retention_3, convert_retention_4, convert_retention_5,
+        convert_retention_6, convert_retention_7, convert_retention_3_rate,
+        convert_retention_4_rate, convert_retention_5_rate, convert_retention_6_rate,
+        convert_retention_7_rate, lt7, lt7_rate, register_app_pay_rate,
+        book_nums, cancel_book_nums, book_download_nums, roi14, ltv14,
+        cate_name, sub_cate_name, third_cate_name, quick_app_act_rate,
+        assign_qapp_cash_ltv1_pay_roi1, assign_qapp_cash_ltv1_pay, convert_dp_rate,
+        dp_app_order_rate, convert_pay_cost, app_roi, convert_per_pay_price,
+        convert_per_pay_nums, convert_long_retention_nums, convert_long_retention_price,
+        game_app_act_nums, game_app_act_price, dp_convert_retention_rate,
+        inapp_pay_ltv1_pay, inapp_pay_ltv1_pay_roi1, finan_comple_nums,
+        finan_comple_nums_price, finan_comple_convert_app_credit_rate,
+        convert_active_rate, qapp_os_key_act_nums_price, qapp_os_key_act_nums,
+        inapp_pay_cost, app_key_act_nums, app_key_act_nums_price, ocpc_type,
+        ocpc_type_name, deep_ocpc_type, deep_ocpc_type_name, first_cnvt_nums,
+        deep_cnvt_nums, first_cnvt_value, deep_cnvt_value, assign_ad_ltv7_pay
+    </sql>
+
+    <sql id="Insert_Field_List">
+        #{ftime},
+        #{ownerId},
+        #{ownerName},
+        #{adGroupId},
+        #{adGroupName},
+        #{adId},
+        #{adName},
+        #{appId},
+        #{appName},
+        #{click},
+        #{clickPrice},
+        #{clickRate},
+        #{convertActive},
+        #{convertActivePrice},
+        #{convertAppCredit},
+        #{convertAppCreditPrice},
+        #{convertAppCustom},
+        #{convertAppCustomPrice},
+        #{convertAppOrder},
+        #{convertAppOrderPrice},
+        #{convertAppPay},
+        #{convertAppPayPrice},
+        #{convertDp},
+        #{convertDpPrice},
+        #{convertRegister},
+        #{convertRegisterPrice},
+        #{convertRetention},
+        #{convertRetentionPrice},
+        #{cost},
+        #{download},
+        #{downloadPrice},
+        #{downloadRate},
+        #{dpAppOrderNums},
+        #{dpAppOrderPrice},
+        #{dpConvertActivationNums},
+        #{dpConvertActivationPrice},
+        #{dpConvertRegisterNums},
+        #{dpConvertRegisterPrice},
+        #{dpUdConvertNums},
+        #{dpUdConvertPrice},
+        #{ecpm},
+        #{expose},
+        #{extensionFlow},
+        #{extensionType},
+        #{flowScene},
+        #{formCnt},
+        #{formPrice},
+        #{globalSpecId},
+        #{planId},
+        #{planName},
+        #{quickAppPay},
+        #{quickAppPayPrice},
+        #{convertRetentionRate},
+        #{quickAppActNum},
+        #{quickAppActCost},
+        #{formPriceRate},
+        #{formKeyActNums},
+        #{formKeyActPrice},
+        #{effectConsultNums},
+        #{effectConsultPrice},
+        #{wechatFocusNums},
+        #{wechatFocusPrice},
+        #{webPageBuyNums},
+        #{webPageBuyPrice},
+        #{callUpNums},
+        #{callUpPrice},
+        #{qappQuickLnkNums},
+        #{qappQuickLnkPrice},
+        #{dpConvertRetentionNums},
+        #{dpConvertRetentionPrice},
+        #{wechatGameRegister},
+        #{wechatGameRegisterPrice},
+        #{wechatGamePay},
+        #{wechatGamePayPrice},
+        #{payNums},
+        #{payPerPrice},
+        #{wechatGamePayCost},
+        #{firstPayNum},
+        #{wechatGameRoi1},
+        #{convertRetention3},
+        #{convertRetention4},
+        #{convertRetention5},
+        #{convertRetention6},
+        #{convertRetention7},
+        #{convertRetention3Rate},
+        #{convertRetention4Rate},
+        #{convertRetention5Rate},
+        #{convertRetention6Rate},
+        #{convertRetention7Rate},
+        #{lt7},
+        #{lt7Rate},
+        #{registerAppPayRate},
+        #{bookNums},
+        #{cancelBookNums},
+        #{bookDownloadNums},
+        #{roi14},
+        #{ltv14},
+        #{cateName},
+        #{subCateName},
+        #{thirdCateName},
+        #{quickAppActRate},
+        #{assignQappCashLtv1PayRoi1},
+        #{assignQappCashLtv1Pay},
+        #{convertDpRate},
+        #{dpAppOrderRate},
+        #{convertPayCost},
+        #{appRoi},
+        #{convertPerPayPrice},
+        #{convertPerPayNums},
+        #{convertLongRetentionNums},
+        #{convertLongRetentionPrice},
+        #{gameAppActNums},
+        #{gameAppActPrice},
+        #{dpConvertRetentionRate},
+        #{inappPayLtv1Pay},
+        #{inappPayLtv1PayRoi1},
+        #{finanCompleNums},
+        #{finanCompleNumsPrice},
+        #{finanCompleConvertAppCreditRate},
+        #{convertActiveRate},
+        #{qappOsKeyActNumsPrice},
+        #{qappOsKeyActNums},
+        #{inappPayCost},
+        #{appKeyActNums},
+        #{appKeyActNumsPrice},
+        #{ocpcType},
+        #{ocpcTypeName},
+        #{deepOcpcType},
+        #{deepOcpcTypeName},
+        #{firstCnvtNums},
+        #{deepCnvtNums},
+        #{firstCnvtValue},
+        #{deepCnvtValue},
+        #{assignAdLtv7Pay}
+    </sql>
+
+    <sql id="Update_Field_Column_List">
+        owner_name = VALUES(owner_name),
+        ad_group_id = VALUES(ad_group_id),
+        ad_group_name = VALUES(ad_group_name),
+        ad_id = VALUES(ad_id),
+        ad_name = VALUES(ad_name),
+        app_id = VALUES(app_id),
+        app_name = VALUES(app_name),
+        click = VALUES(click),
+        click_price = VALUES(click_price),
+        click_rate = VALUES(click_rate),
+        convert_active = VALUES(convert_active),
+        convert_active_price = VALUES(convert_active_price),
+        convert_app_credit = VALUES(convert_app_credit),
+        convert_app_credit_price = VALUES(convert_app_credit_price),
+        convert_app_custom = VALUES(convert_app_custom),
+        convert_app_custom_price = VALUES(convert_app_custom_price),
+        convert_app_order = VALUES(convert_app_order),
+        convert_app_order_price = VALUES(convert_app_order_price),
+        convert_app_pay = VALUES(convert_app_pay),
+        convert_app_pay_price = VALUES(convert_app_pay_price),
+        convert_dp = VALUES(convert_dp),
+        convert_dp_price = VALUES(convert_dp_price),
+        convert_register = VALUES(convert_register),
+        convert_register_price = VALUES(convert_register_price),
+        convert_retention = VALUES(convert_retention),
+        convert_retention_price = VALUES(convert_retention_price),
+        cost = VALUES(cost),
+        download = VALUES(download),
+        download_price = VALUES(download_price),
+        download_rate = VALUES(download_rate),
+        dp_app_order_nums = VALUES(dp_app_order_nums),
+        dp_app_order_price = VALUES(dp_app_order_price),
+        dp_convert_activation_nums = VALUES(dp_convert_activation_nums),
+        dp_convert_activation_price = VALUES(dp_convert_activation_price),
+        dp_convert_register_nums = VALUES(dp_convert_register_nums),
+        dp_convert_register_price = VALUES(dp_convert_register_price),
+        dp_ud_convert_nums = VALUES(dp_ud_convert_nums),
+        dp_ud_convert_price = VALUES(dp_ud_convert_price),
+        ecpm = VALUES(ecpm),
+        expose = VALUES(expose),
+        extension_flow = VALUES(extension_flow),
+        extension_type = VALUES(extension_type),
+        flow_scene = VALUES(flow_scene),
+        form_cnt = VALUES(form_cnt),
+        form_price = VALUES(form_price),
+        global_spec_id = VALUES(global_spec_id),
+        plan_id = VALUES(plan_id),
+        plan_name = VALUES(plan_name),
+        quick_app_pay = VALUES(quick_app_pay),
+        quick_app_pay_price = VALUES(quick_app_pay_price),
+        convert_retention_rate = VALUES(convert_retention_rate),
+        quick_app_act_num = VALUES(quick_app_act_num),
+        quick_app_act_cost = VALUES(quick_app_act_cost),
+        form_price_rate = VALUES(form_price_rate),
+        form_key_act_nums = VALUES(form_key_act_nums),
+        form_key_act_price = VALUES(form_key_act_price),
+        effect_consult_nums = VALUES(effect_consult_nums),
+        effect_consult_price = VALUES(effect_consult_price),
+        wechat_focus_nums = VALUES(wechat_focus_nums),
+        wechat_focus_price = VALUES(wechat_focus_price),
+        web_page_buy_nums = VALUES(web_page_buy_nums),
+        web_page_buy_price = VALUES(web_page_buy_price),
+        call_up_nums = VALUES(call_up_nums),
+        call_up_price = VALUES(call_up_price),
+        qapp_quick_lnk_nums = VALUES(qapp_quick_lnk_nums),
+        qapp_quick_lnk_price = VALUES(qapp_quick_lnk_price),
+        dp_convert_retention_nums = VALUES(dp_convert_retention_nums),
+        dp_convert_retention_price = VALUES(dp_convert_retention_price),
+        wechat_game_register = VALUES(wechat_game_register),
+        wechat_game_register_price = VALUES(wechat_game_register_price),
+        wechat_game_pay = VALUES(wechat_game_pay),
+        wechat_game_pay_price = VALUES(wechat_game_pay_price),
+        pay_nums = VALUES(pay_nums),
+        pay_per_price = VALUES(pay_per_price),
+        wechat_game_pay_cost = VALUES(wechat_game_pay_cost),
+        first_pay_num = VALUES(first_pay_num),
+        wechat_game_roi1 = VALUES(wechat_game_roi1),
+        convert_retention_3 = VALUES(convert_retention_3),
+        convert_retention_4 = VALUES(convert_retention_4),
+        convert_retention_5 = VALUES(convert_retention_5),
+        convert_retention_6 = VALUES(convert_retention_6),
+        convert_retention_7 = VALUES(convert_retention_7),
+        convert_retention_3_rate = VALUES(convert_retention_3_rate),
+        convert_retention_4_rate = VALUES(convert_retention_4_rate),
+        convert_retention_5_rate = VALUES(convert_retention_5_rate),
+        convert_retention_6_rate = VALUES(convert_retention_6_rate),
+        convert_retention_7_rate = VALUES(convert_retention_7_rate),
+        lt7 = VALUES(lt7),
+        lt7_rate = VALUES(lt7_rate),
+        register_app_pay_rate = VALUES(register_app_pay_rate),
+        book_nums = VALUES(book_nums),
+        cancel_book_nums = VALUES(cancel_book_nums),
+        book_download_nums = VALUES(book_download_nums),
+        roi14 = VALUES(roi14),
+        ltv14 = VALUES(ltv14),
+        cate_name = VALUES(cate_name),
+        sub_cate_name = VALUES(sub_cate_name),
+        third_cate_name = VALUES(third_cate_name),
+        quick_app_act_rate = VALUES(quick_app_act_rate),
+        assign_qapp_cash_ltv1_pay_roi1 = VALUES(assign_qapp_cash_ltv1_pay_roi1),
+        assign_qapp_cash_ltv1_pay = VALUES(assign_qapp_cash_ltv1_pay),
+        convert_dp_rate = VALUES(convert_dp_rate),
+        dp_app_order_rate = VALUES(dp_app_order_rate),
+        convert_pay_cost = VALUES(convert_pay_cost),
+        app_roi = VALUES(app_roi),
+        convert_per_pay_price = VALUES(convert_per_pay_price),
+        convert_per_pay_nums = VALUES(convert_per_pay_nums),
+        convert_long_retention_nums = VALUES(convert_long_retention_nums),
+        convert_long_retention_price = VALUES(convert_long_retention_price),
+        game_app_act_nums = VALUES(game_app_act_nums),
+        game_app_act_price = VALUES(game_app_act_price),
+        dp_convert_retention_rate = VALUES(dp_convert_retention_rate),
+        inapp_pay_ltv1_pay = VALUES(inapp_pay_ltv1_pay),
+        inapp_pay_ltv1_pay_roi1 = VALUES(inapp_pay_ltv1_pay_roi1),
+        finan_comple_nums = VALUES(finan_comple_nums),
+        finan_comple_nums_price = VALUES(finan_comple_nums_price),
+        finan_comple_convert_app_credit_rate = VALUES(finan_comple_convert_app_credit_rate),
+        convert_active_rate = VALUES(convert_active_rate),
+        qapp_os_key_act_nums_price = VALUES(qapp_os_key_act_nums_price),
+        qapp_os_key_act_nums = VALUES(qapp_os_key_act_nums),
+        inapp_pay_cost = VALUES(inapp_pay_cost),
+        app_key_act_nums = VALUES(app_key_act_nums),
+        app_key_act_nums_price = VALUES(app_key_act_nums_price),
+        ocpc_type = VALUES(ocpc_type),
+        ocpc_type_name = VALUES(ocpc_type_name),
+        deep_ocpc_type = VALUES(deep_ocpc_type),
+        deep_ocpc_type_name = VALUES(deep_ocpc_type_name),
+        first_cnvt_nums = VALUES(first_cnvt_nums),
+        deep_cnvt_nums = VALUES(deep_cnvt_nums),
+        first_cnvt_value = VALUES(first_cnvt_value),
+        deep_cnvt_value = VALUES(deep_cnvt_value),
+        assign_ad_ltv7_pay = VALUES(assign_ad_ltv7_pay),
+        update_time = CURRENT_TIMESTAMP
+    </sql>
+    <!-- insertOrUpdate方法 - 单条记录 -->
+    <insert id="insertOrUpdate" parameterType="com.rxzh.data.persist.dao.rx.data.model.OppoAdReportDay" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO oppo_ad_report_day (
+        ftime,owner_id
+        <trim prefix=","  suffixOverrides=",">
+            <if test="ownerName != null">owner_name,</if>
+            <if test="adGroupId != null">ad_group_id,</if>
+            <if test="adGroupName != null">ad_group_name,</if>
+            <if test="adId != null">ad_id,</if>
+            <if test="adName != null">ad_name,</if>
+            <if test="appId != null">app_id,</if>
+            <if test="appName != null">app_name,</if>
+            <if test="click != null">click,</if>
+            <if test="clickPrice != null">click_price,</if>
+            <if test="clickRate != null">click_rate,</if>
+            <if test="convertActive != null">convert_active,</if>
+            <if test="convertActivePrice != null">convert_active_price,</if>
+            <if test="convertAppCredit != null">convert_app_credit,</if>
+            <if test="convertAppCreditPrice != null">convert_app_credit_price,</if>
+            <if test="convertAppCustom != null">convert_app_custom,</if>
+            <if test="convertAppCustomPrice != null">convert_app_custom_price,</if>
+            <if test="convertAppOrder != null">convert_app_order,</if>
+            <if test="convertAppOrderPrice != null">convert_app_order_price,</if>
+            <if test="convertAppPay != null">convert_app_pay,</if>
+            <if test="convertAppPayPrice != null">convert_app_pay_price,</if>
+            <if test="convertDp != null">convert_dp,</if>
+            <if test="convertDpPrice != null">convert_dp_price,</if>
+            <if test="convertRegister != null">convert_register,</if>
+            <if test="convertRegisterPrice != null">convert_register_price,</if>
+            <if test="convertRetention != null">convert_retention,</if>
+            <if test="convertRetentionPrice != null">convert_retention_price,</if>
+            <if test="cost != null">cost,</if>
+            <if test="download != null">download,</if>
+            <if test="downloadPrice != null">download_price,</if>
+            <if test="downloadRate != null">download_rate,</if>
+            <if test="dpAppOrderNums != null">dp_app_order_nums,</if>
+            <if test="dpAppOrderPrice != null">dp_app_order_price,</if>
+            <if test="dpConvertActivationNums != null">dp_convert_activation_nums,</if>
+            <if test="dpConvertActivationPrice != null">dp_convert_activation_price,</if>
+            <if test="dpConvertRegisterNums != null">dp_convert_register_nums,</if>
+            <if test="dpConvertRegisterPrice != null">dp_convert_register_price,</if>
+            <if test="dpUdConvertNums != null">dp_ud_convert_nums,</if>
+            <if test="dpUdConvertPrice != null">dp_ud_convert_price,</if>
+            <if test="ecpm != null">ecpm,</if>
+            <if test="expose != null">expose,</if>
+            <if test="extensionFlow != null">extension_flow,</if>
+            <if test="extensionType != null">extension_type,</if>
+            <if test="flowScene != null">flow_scene,</if>
+            <if test="formCnt != null">form_cnt,</if>
+            <if test="formPrice != null">form_price,</if>
+            <if test="globalSpecId != null">global_spec_id,</if>
+            <if test="planId != null">plan_id,</if>
+            <if test="planName != null">plan_name,</if>
+            <if test="quickAppPay != null">quick_app_pay,</if>
+            <if test="quickAppPayPrice != null">quick_app_pay_price,</if>
+            <if test="convertRetentionRate != null">convert_retention_rate,</if>
+            <if test="quickAppActNum != null">quick_app_act_num,</if>
+            <if test="quickAppActCost != null">quick_app_act_cost,</if>
+            <if test="formPriceRate != null">form_price_rate,</if>
+            <if test="formKeyActNums != null">form_key_act_nums,</if>
+            <if test="formKeyActPrice != null">form_key_act_price,</if>
+            <if test="effectConsultNums != null">effect_consult_nums,</if>
+            <if test="effectConsultPrice != null">effect_consult_price,</if>
+            <if test="wechatFocusNums != null">wechat_focus_nums,</if>
+            <if test="wechatFocusPrice != null">wechat_focus_price,</if>
+            <if test="webPageBuyNums != null">web_page_buy_nums,</if>
+            <if test="webPageBuyPrice != null">web_page_buy_price,</if>
+            <if test="callUpNums != null">call_up_nums,</if>
+            <if test="callUpPrice != null">call_up_price,</if>
+            <if test="qappQuickLnkNums != null">qapp_quick_lnk_nums,</if>
+            <if test="qappQuickLnkPrice != null">qapp_quick_lnk_price,</if>
+            <if test="dpConvertRetentionNums != null">dp_convert_retention_nums,</if>
+            <if test="dpConvertRetentionPrice != null">dp_convert_retention_price,</if>
+            <if test="wechatGameRegister != null">wechat_game_register,</if>
+            <if test="wechatGameRegisterPrice != null">wechat_game_register_price,</if>
+            <if test="wechatGamePay != null">wechat_game_pay,</if>
+            <if test="wechatGamePayPrice != null">wechat_game_pay_price,</if>
+            <if test="payNums != null">pay_nums,</if>
+            <if test="payPerPrice != null">pay_per_price,</if>
+            <if test="wechatGamePayCost != null">wechat_game_pay_cost,</if>
+            <if test="firstPayNum != null">first_pay_num,</if>
+            <if test="wechatGameRoi1 != null">wechat_game_roi1,</if>
+            <if test="convertRetention3 != null">convert_retention_3,</if>
+            <if test="convertRetention4 != null">convert_retention_4,</if>
+            <if test="convertRetention5 != null">convert_retention_5,</if>
+            <if test="convertRetention6 != null">convert_retention_6,</if>
+            <if test="convertRetention7 != null">convert_retention_7,</if>
+            <if test="convertRetention3Rate != null">convert_retention_3_rate,</if>
+            <if test="convertRetention4Rate != null">convert_retention_4_rate,</if>
+            <if test="convertRetention5Rate != null">convert_retention_5_rate,</if>
+            <if test="convertRetention6Rate != null">convert_retention_6_rate,</if>
+            <if test="convertRetention7Rate != null">convert_retention_7_rate,</if>
+            <if test="lt7 != null">lt7,</if>
+            <if test="lt7Rate != null">lt7_rate,</if>
+            <if test="registerAppPayRate != null">register_app_pay_rate,</if>
+            <if test="bookNums != null">book_nums,</if>
+            <if test="cancelBookNums != null">cancel_book_nums,</if>
+            <if test="bookDownloadNums != null">book_download_nums,</if>
+            <if test="roi14 != null">roi14,</if>
+            <if test="ltv14 != null">ltv14,</if>
+            <if test="cateName != null">cate_name,</if>
+            <if test="subCateName != null">sub_cate_name,</if>
+            <if test="thirdCateName != null">third_cate_name,</if>
+            <if test="quickAppActRate != null">quick_app_act_rate,</if>
+            <if test="assignQappCashLtv1PayRoi1 != null">assign_qapp_cash_ltv1_pay_roi1,</if>
+            <if test="assignQappCashLtv1Pay != null">assign_qapp_cash_ltv1_pay,</if>
+            <if test="convertDpRate != null">convert_dp_rate,</if>
+            <if test="dpAppOrderRate != null">dp_app_order_rate,</if>
+            <if test="convertPayCost != null">convert_pay_cost,</if>
+            <if test="appRoi != null">app_roi,</if>
+            <if test="convertPerPayPrice != null">convert_per_pay_price,</if>
+            <if test="convertPerPayNums != null">convert_per_pay_nums,</if>
+            <if test="convertLongRetentionNums != null">convert_long_retention_nums,</if>
+            <if test="convertLongRetentionPrice != null">convert_long_retention_price,</if>
+            <if test="gameAppActNums != null">game_app_act_nums,</if>
+            <if test="gameAppActPrice != null">game_app_act_price,</if>
+            <if test="dpConvertRetentionRate != null">dp_convert_retention_rate,</if>
+            <if test="inappPayLtv1Pay != null">inapp_pay_ltv1_pay,</if>
+            <if test="inappPayLtv1PayRoi1 != null">inapp_pay_ltv1_pay_roi1,</if>
+            <if test="finanCompleNums != null">finan_comple_nums,</if>
+            <if test="finanCompleNumsPrice != null">finan_comple_nums_price,</if>
+            <if test="finanCompleConvertAppCreditRate != null">finan_comple_convert_app_credit_rate,</if>
+            <if test="convertActiveRate != null">convert_active_rate,</if>
+            <if test="qappOsKeyActNumsPrice != null">qapp_os_key_act_nums_price,</if>
+            <if test="qappOsKeyActNums != null">qapp_os_key_act_nums,</if>
+            <if test="inappPayCost != null">inapp_pay_cost,</if>
+            <if test="appKeyActNums != null">app_key_act_nums,</if>
+            <if test="appKeyActNumsPrice != null">app_key_act_nums_price,</if>
+            <if test="ocpcType != null">ocpc_type,</if>
+            <if test="ocpcTypeName != null">ocpc_type_name,</if>
+            <if test="deepOcpcType != null">deep_ocpc_type,</if>
+            <if test="deepOcpcTypeName != null">deep_ocpc_type_name,</if>
+            <if test="firstCnvtNums != null">first_cnvt_nums,</if>
+            <if test="deepCnvtNums != null">deep_cnvt_nums,</if>
+            <if test="firstCnvtValue != null">first_cnvt_value,</if>
+            <if test="deepCnvtValue != null">deep_cnvt_value,</if>
+            <if test="assignAdLtv7Pay != null">assign_ad_ltv7_pay,</if>
+        </trim>
+        )
+        VALUES (
+        #{ftime}, #{ownerId}
+        <trim prefix="," suffixOverrides=",">
+            <if test="ownerName != null">#{ownerName},</if>
+            <if test="adGroupId != null">#{adGroupId},</if>
+            <if test="adGroupName != null">#{adGroupName},</if>
+            <if test="adId != null">#{adId},</if>
+            <if test="adName != null">#{adName},</if>
+            <if test="appId != null">#{appId},</if>
+            <if test="appName != null">#{appName},</if>
+            <if test="click != null">#{click},</if>
+            <if test="clickPrice != null">#{clickPrice},</if>
+            <if test="clickRate != null">#{clickRate},</if>
+            <if test="convertActive != null">#{convertActive},</if>
+            <if test="convertActivePrice != null">#{convertActivePrice},</if>
+            <if test="convertAppCredit != null">#{convertAppCredit},</if>
+            <if test="convertAppCreditPrice != null">#{convertAppCreditPrice},</if>
+            <if test="convertAppCustom != null">#{convertAppCustom},</if>
+            <if test="convertAppCustomPrice != null">#{convertAppCustomPrice},</if>
+            <if test="convertAppOrder != null">#{convertAppOrder},</if>
+            <if test="convertAppOrderPrice != null">#{convertAppOrderPrice},</if>
+            <if test="convertAppPay != null">#{convertAppPay},</if>
+            <if test="convertAppPayPrice != null">#{convertAppPayPrice},</if>
+            <if test="convertDp != null">#{convertDp},</if>
+            <if test="convertDpPrice != null">#{convertDpPrice},</if>
+            <if test="convertRegister != null">#{convertRegister},</if>
+            <if test="convertRegisterPrice != null">#{convertRegisterPrice},</if>
+            <if test="convertRetention != null">#{convertRetention},</if>
+            <if test="convertRetentionPrice != null">#{convertRetentionPrice},</if>
+            <if test="cost != null">#{cost},</if>
+            <if test="download != null">#{download},</if>
+            <if test="downloadPrice != null">#{downloadPrice},</if>
+            <if test="downloadRate != null">#{downloadRate},</if>
+            <if test="dpAppOrderNums != null">#{dpAppOrderNums},</if>
+            <if test="dpAppOrderPrice != null">#{dpAppOrderPrice},</if>
+            <if test="dpConvertActivationNums != null">#{dpConvertActivationNums},</if>
+            <if test="dpConvertActivationPrice != null">#{dpConvertActivationPrice},</if>
+            <if test="dpConvertRegisterNums != null">#{dpConvertRegisterNums},</if>
+            <if test="dpConvertRegisterPrice != null">#{dpConvertRegisterPrice},</if>
+            <if test="dpUdConvertNums != null">#{dpUdConvertNums},</if>
+            <if test="dpUdConvertPrice != null">#{dpUdConvertPrice},</if>
+            <if test="ecpm != null">#{ecpm},</if>
+            <if test="expose != null">#{expose},</if>
+            <if test="extensionFlow != null">#{extensionFlow},</if>
+            <if test="extensionType != null">#{extensionType},</if>
+            <if test="flowScene != null">#{flowScene},</if>
+            <if test="formCnt != null">#{formCnt},</if>
+            <if test="formPrice != null">#{formPrice},</if>
+            <if test="globalSpecId != null">#{globalSpecId},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="planName != null">#{planName},</if>
+            <if test="quickAppPay != null">#{quickAppPay},</if>
+            <if test="quickAppPayPrice != null">#{quickAppPayPrice},</if>
+            <if test="convertRetentionRate != null">#{convertRetentionRate},</if>
+            <if test="quickAppActNum != null">#{quickAppActNum},</if>
+            <if test="quickAppActCost != null">#{quickAppActCost},</if>
+            <if test="formPriceRate != null">#{formPriceRate},</if>
+            <if test="formKeyActNums != null">#{formKeyActNums},</if>
+            <if test="formKeyActPrice != null">#{formKeyActPrice},</if>
+            <if test="effectConsultNums != null">#{effectConsultNums},</if>
+            <if test="effectConsultPrice != null">#{effectConsultPrice},</if>
+            <if test="wechatFocusNums != null">#{wechatFocusNums},</if>
+            <if test="wechatFocusPrice != null">#{wechatFocusPrice},</if>
+            <if test="webPageBuyNums != null">#{webPageBuyNums},</if>
+            <if test="webPageBuyPrice != null">#{webPageBuyPrice},</if>
+            <if test="callUpNums != null">#{callUpNums},</if>
+            <if test="callUpPrice != null">#{callUpPrice},</if>
+            <if test="qappQuickLnkNums != null">#{qappQuickLnkNums},</if>
+            <if test="qappQuickLnkPrice != null">#{qappQuickLnkPrice},</if>
+            <if test="dpConvertRetentionNums != null">#{dpConvertRetentionNums},</if>
+            <if test="dpConvertRetentionPrice != null">#{dpConvertRetentionPrice},</if>
+            <if test="wechatGameRegister != null">#{wechatGameRegister},</if>
+            <if test="wechatGameRegisterPrice != null">#{wechatGameRegisterPrice},</if>
+            <if test="wechatGamePay != null">#{wechatGamePay},</if>
+            <if test="wechatGamePayPrice != null">#{wechatGamePayPrice},</if>
+            <if test="payNums != null">#{payNums},</if>
+            <if test="payPerPrice != null">#{payPerPrice},</if>
+            <if test="wechatGamePayCost != null">#{wechatGamePayCost},</if>
+            <if test="firstPayNum != null">#{firstPayNum},</if>
+            <if test="wechatGameRoi1 != null">#{wechatGameRoi1},</if>
+            <if test="convertRetention3 != null">#{convertRetention3},</if>
+            <if test="convertRetention4 != null">#{convertRetention4},</if>
+            <if test="convertRetention5 != null">#{convertRetention5},</if>
+            <if test="convertRetention6 != null">#{convertRetention6},</if>
+            <if test="convertRetention7 != null">#{convertRetention7},</if>
+            <if test="convertRetention3Rate != null">#{convertRetention3Rate},</if>
+            <if test="convertRetention4Rate != null">#{convertRetention4Rate},</if>
+            <if test="convertRetention5Rate != null">#{convertRetention5Rate},</if>
+            <if test="convertRetention6Rate != null">#{convertRetention6Rate},</if>
+            <if test="convertRetention7Rate != null">#{convertRetention7Rate},</if>
+            <if test="lt7 != null">#{lt7},</if>
+            <if test="lt7Rate != null">#{lt7Rate},</if>
+            <if test="registerAppPayRate != null">#{registerAppPayRate},</if>
+            <if test="bookNums != null">#{bookNums},</if>
+            <if test="cancelBookNums != null">#{cancelBookNums},</if>
+            <if test="bookDownloadNums != null">#{bookDownloadNums},</if>
+            <if test="roi14 != null">#{roi14},</if>
+            <if test="ltv14 != null">#{ltv14},</if>
+            <if test="cateName != null">#{cateName},</if>
+            <if test="subCateName != null">#{subCateName},</if>
+            <if test="thirdCateName != null">#{thirdCateName},</if>
+            <if test="quickAppActRate != null">#{quickAppActRate},</if>
+            <if test="assignQappCashLtv1PayRoi1 != null">#{assignQappCashLtv1PayRoi1},</if>
+            <if test="assignQappCashLtv1Pay != null">#{assignQappCashLtv1Pay},</if>
+            <if test="convertDpRate != null">#{convertDpRate},</if>
+            <if test="dpAppOrderRate != null">#{dpAppOrderRate},</if>
+            <if test="convertPayCost != null">#{convertPayCost},</if>
+            <if test="appRoi != null">#{appRoi},</if>
+            <if test="convertPerPayPrice != null">#{convertPerPayPrice},</if>
+            <if test="convertPerPayNums != null">#{convertPerPayNums},</if>
+            <if test="convertLongRetentionNums != null">#{convertLongRetentionNums},</if>
+            <if test="convertLongRetentionPrice != null">#{convertLongRetentionPrice},</if>
+            <if test="gameAppActNums != null">#{gameAppActNums},</if>
+            <if test="gameAppActPrice != null">#{gameAppActPrice},</if>
+            <if test="dpConvertRetentionRate != null">#{dpConvertRetentionRate},</if>
+            <if test="inappPayLtv1Pay != null">#{inappPayLtv1Pay},</if>
+            <if test="inappPayLtv1PayRoi1 != null">#{inappPayLtv1PayRoi1},</if>
+            <if test="finanCompleNums != null">#{finanCompleNums},</if>
+            <if test="finanCompleNumsPrice != null">#{finanCompleNumsPrice},</if>
+            <if test="finanCompleConvertAppCreditRate != null">#{finanCompleConvertAppCreditRate},</if>
+            <if test="convertActiveRate != null">#{convertActiveRate},</if>
+            <if test="qappOsKeyActNumsPrice != null">#{qappOsKeyActNumsPrice},</if>
+            <if test="qappOsKeyActNums != null">#{qappOsKeyActNums},</if>
+            <if test="inappPayCost != null">#{inappPayCost},</if>
+            <if test="appKeyActNums != null">#{appKeyActNums},</if>
+            <if test="appKeyActNumsPrice != null">#{appKeyActNumsPrice},</if>
+            <if test="ocpcType != null">#{ocpcType},</if>
+            <if test="ocpcTypeName != null">#{ocpcTypeName},</if>
+            <if test="deepOcpcType != null">#{deepOcpcType},</if>
+            <if test="deepOcpcTypeName != null">#{deepOcpcTypeName},</if>
+            <if test="firstCnvtNums != null">#{firstCnvtNums},</if>
+            <if test="deepCnvtNums != null">#{deepCnvtNums},</if>
+            <if test="firstCnvtValue != null">#{firstCnvtValue},</if>
+            <if test="deepCnvtValue != null">#{deepCnvtValue},</if>
+            <if test="assignAdLtv7Pay != null">#{assignAdLtv7Pay},</if>
+        </trim>
+        ) ON DUPLICATE KEY UPDATE
+        <trim suffixOverrides=",">
+            <if test="ownerName != null">owner_name = VALUES(owner_name),</if>
+            <if test="adGroupId != null">ad_group_id = VALUES(ad_group_id),</if>
+            <if test="adGroupName != null">ad_group_name = VALUES(ad_group_name),</if>
+            <if test="adId != null">ad_id = VALUES(ad_id),</if>
+            <if test="adName != null">ad_name = VALUES(ad_name),</if>
+            <if test="appId != null">app_id = VALUES(app_id),</if>
+            <if test="appName != null">app_name = VALUES(app_name),</if>
+            <if test="click != null">click = VALUES(click),</if>
+            <if test="clickPrice != null">click_price = VALUES(click_price),</if>
+            <if test="clickRate != null">click_rate = VALUES(click_rate),</if>
+            <if test="convertActive != null">convert_active = VALUES(convert_active),</if>
+            <if test="convertActivePrice != null">convert_active_price = VALUES(convert_active_price),</if>
+            <if test="convertAppCredit != null">convert_app_credit = VALUES(convert_app_credit),</if>
+            <if test="convertAppCreditPrice != null">convert_app_credit_price = VALUES(convert_app_credit_price),</if>
+            <if test="convertAppCustom != null">convert_app_custom = VALUES(convert_app_custom),</if>
+            <if test="convertAppCustomPrice != null">convert_app_custom_price = VALUES(convert_app_custom_price),</if>
+            <if test="convertAppOrder != null">convert_app_order = VALUES(convert_app_order),</if>
+            <if test="convertAppOrderPrice != null">convert_app_order_price = VALUES(convert_app_order_price),</if>
+            <if test="convertAppPay != null">convert_app_pay = VALUES(convert_app_pay),</if>
+            <if test="convertAppPayPrice != null">convert_app_pay_price = VALUES(convert_app_pay_price),</if>
+            <if test="convertDp != null">convert_dp = VALUES(convert_dp),</if>
+            <if test="convertDpPrice != null">convert_dp_price = VALUES(convert_dp_price),</if>
+            <if test="convertRegister != null">convert_register = VALUES(convert_register),</if>
+            <if test="convertRegisterPrice != null">convert_register_price = VALUES(convert_register_price),</if>
+            <if test="convertRetention != null">convert_retention = VALUES(convert_retention),</if>
+            <if test="convertRetentionPrice != null">convert_retention_price = VALUES(convert_retention_price),</if>
+            <if test="cost != null">cost = VALUES(cost),</if>
+            <if test="download != null">download = VALUES(download),</if>
+            <if test="downloadPrice != null">download_price = VALUES(download_price),</if>
+            <if test="downloadRate != null">download_rate = VALUES(download_rate),</if>
+            <if test="dpAppOrderNums != null">dp_app_order_nums = VALUES(dp_app_order_nums),</if>
+            <if test="dpAppOrderPrice != null">dp_app_order_price = VALUES(dp_app_order_price),</if>
+            <if test="dpConvertActivationNums != null">dp_convert_activation_nums = VALUES(dp_convert_activation_nums),</if>
+            <if test="dpConvertActivationPrice != null">dp_convert_activation_price = VALUES(dp_convert_activation_price),</if>
+            <if test="dpConvertRegisterNums != null">dp_convert_register_nums = VALUES(dp_convert_register_nums),</if>
+            <if test="dpConvertRegisterPrice != null">dp_convert_register_price = VALUES(dp_convert_register_price),</if>
+            <if test="dpUdConvertNums != null">dp_ud_convert_nums = VALUES(dp_ud_convert_nums),</if>
+            <if test="dpUdConvertPrice != null">dp_ud_convert_price = VALUES(dp_ud_convert_price),</if>
+            <if test="ecpm != null">ecpm = VALUES(ecpm),</if>
+            <if test="expose != null">expose = VALUES(expose),</if>
+            <if test="extensionFlow != null">extension_flow = VALUES(extension_flow),</if>
+            <if test="extensionType != null">extension_type = VALUES(extension_type),</if>
+            <if test="flowScene != null">flow_scene = VALUES(flow_scene),</if>
+            <if test="formCnt != null">form_cnt = VALUES(form_cnt),</if>
+            <if test="formPrice != null">form_price = VALUES(form_price),</if>
+            <if test="globalSpecId != null">global_spec_id = VALUES(global_spec_id),</if>
+            <if test="planId != null">plan_id = VALUES(plan_id),</if>
+            <if test="planName != null">plan_name = VALUES(plan_name),</if>
+            <if test="quickAppPay != null">quick_app_pay = VALUES(quick_app_pay),</if>
+            <if test="quickAppPayPrice != null">quick_app_pay_price = VALUES(quick_app_pay_price),</if>
+            <if test="convertRetentionRate != null">convert_retention_rate = VALUES(convert_retention_rate),</if>
+            <if test="quickAppActNum != null">quick_app_act_num = VALUES(quick_app_act_num),</if>
+            <if test="quickAppActCost != null">quick_app_act_cost = VALUES(quick_app_act_cost),</if>
+            <if test="formPriceRate != null">form_price_rate = VALUES(form_price_rate),</if>
+            <if test="formKeyActNums != null">form_key_act_nums = VALUES(form_key_act_nums),</if>
+            <if test="formKeyActPrice != null">form_key_act_price = VALUES(form_key_act_price),</if>
+            <if test="effectConsultNums != null">effect_consult_nums = VALUES(effect_consult_nums),</if>
+            <if test="effectConsultPrice != null">effect_consult_price = VALUES(effect_consult_price),</if>
+            <if test="wechatFocusNums != null">wechat_focus_nums = VALUES(wechat_focus_nums),</if>
+            <if test="wechatFocusPrice != null">wechat_focus_price = VALUES(wechat_focus_price),</if>
+            <if test="webPageBuyNums != null">web_page_buy_nums = VALUES(web_page_buy_nums),</if>
+            <if test="webPageBuyPrice != null">web_page_buy_price = VALUES(web_page_buy_price),</if>
+            <if test="callUpNums != null">call_up_nums = VALUES(call_up_nums),</if>
+            <if test="callUpPrice != null">call_up_price = VALUES(call_up_price),</if>
+            <if test="qappQuickLnkNums != null">qapp_quick_lnk_nums = VALUES(qapp_quick_lnk_nums),</if>
+            <if test="qappQuickLnkPrice != null">qapp_quick_lnk_price = VALUES(qapp_quick_lnk_price),</if>
+            <if test="dpConvertRetentionNums != null">dp_convert_retention_nums = VALUES(dp_convert_retention_nums),</if>
+            <if test="dpConvertRetentionPrice != null">dp_convert_retention_price = VALUES(dp_convert_retention_price),</if>
+            <if test="wechatGameRegister != null">wechat_game_register = VALUES(wechat_game_register),</if>
+            <if test="wechatGameRegisterPrice != null">wechat_game_register_price = VALUES(wechat_game_register_price),</if>
+            <if test="wechatGamePay != null">wechat_game_pay = VALUES(wechat_game_pay),</if>
+            <if test="wechatGamePayPrice != null">wechat_game_pay_price = VALUES(wechat_game_pay_price),</if>
+            <if test="payNums != null">pay_nums = VALUES(pay_nums),</if>
+            <if test="payPerPrice != null">pay_per_price = VALUES(pay_per_price),</if>
+            <if test="wechatGamePayCost != null">wechat_game_pay_cost = VALUES(wechat_game_pay_cost),</if>
+            <if test="firstPayNum != null">first_pay_num = VALUES(first_pay_num),</if>
+            <if test="wechatGameRoi1 != null">wechat_game_roi1 = VALUES(wechat_game_roi1),</if>
+            <if test="convertRetention3 != null">convert_retention_3 = VALUES(convert_retention_3),</if>
+            <if test="convertRetention4 != null">convert_retention_4 = VALUES(convert_retention_4),</if>
+            <if test="convertRetention5 != null">convert_retention_5 = VALUES(convert_retention_5),</if>
+            <if test="convertRetention6 != null">convert_retention_6 = VALUES(convert_retention_6),</if>
+            <if test="convertRetention7 != null">convert_retention_7 = VALUES(convert_retention_7),</if>
+            <if test="convertRetention3Rate != null">convert_retention_3_rate = VALUES(convert_retention_3_rate),</if>
+            <if test="convertRetention4Rate != null">convert_retention_4_rate = VALUES(convert_retention_4_rate),</if>
+            <if test="convertRetention5Rate != null">convert_retention_5_rate = VALUES(convert_retention_5_rate),</if>
+            <if test="convertRetention6Rate != null">convert_retention_6_rate = VALUES(convert_retention_6_rate),</if>
+            <if test="convertRetention7Rate != null">convert_retention_7_rate = VALUES(convert_retention_7_rate),</if>
+            <if test="lt7 != null">lt7 = VALUES(lt7),</if>
+            <if test="lt7Rate != null">lt7_rate = VALUES(lt7_rate),</if>
+            <if test="registerAppPayRate != null">register_app_pay_rate = VALUES(register_app_pay_rate),</if>
+            <if test="bookNums != null">book_nums = VALUES(book_nums),</if>
+            <if test="cancelBookNums != null">cancel_book_nums = VALUES(cancel_book_nums),</if>
+            <if test="bookDownloadNums != null">book_download_nums = VALUES(book_download_nums),</if>
+            <if test="roi14 != null">roi14 = VALUES(roi14),</if>
+            <if test="ltv14 != null">ltv14 = VALUES(ltv14),</if>
+            <if test="cateName != null">cate_name = VALUES(cate_name),</if>
+            <if test="subCateName != null">sub_cate_name = VALUES(sub_cate_name),</if>
+            <if test="thirdCateName != null">third_cate_name = VALUES(third_cate_name),</if>
+            <if test="quickAppActRate != null">quick_app_act_rate = VALUES(quick_app_act_rate),</if>
+            <if test="assignQappCashLtv1PayRoi1 != null">assign_qapp_cash_ltv1_pay_roi1 = VALUES(assign_qapp_cash_ltv1_pay_roi1),</if>
+            <if test="assignQappCashLtv1Pay != null">assign_qapp_cash_ltv1_pay = VALUES(assign_qapp_cash_ltv1_pay),</if>
+            <if test="convertDpRate != null">convert_dp_rate = VALUES(convert_dp_rate),</if>
+            <if test="dpAppOrderRate != null">dp_app_order_rate = VALUES(dp_app_order_rate),</if>
+            <if test="convertPayCost != null">convert_pay_cost = VALUES(convert_pay_cost),</if>
+            <if test="appRoi != null">app_roi = VALUES(app_roi),</if>
+            <if test="convertPerPayPrice != null">convert_per_pay_price = VALUES(convert_per_pay_price),</if>
+            <if test="convertPerPayNums != null">convert_per_pay_nums = VALUES(convert_per_pay_nums),</if>
+            <if test="convertLongRetentionNums != null">convert_long_retention_nums = VALUES(convert_long_retention_nums),</if>
+            <if test="convertLongRetentionPrice != null">convert_long_retention_price = VALUES(convert_long_retention_price),</if>
+            <if test="gameAppActNums != null">game_app_act_nums = VALUES(game_app_act_nums),</if>
+            <if test="gameAppActPrice != null">game_app_act_price = VALUES(game_app_act_price),</if>
+            <if test="dpConvertRetentionRate != null">dp_convert_retention_rate = VALUES(dp_convert_retention_rate),</if>
+            <if test="inappPayLtv1Pay != null">inapp_pay_ltv1_pay = VALUES(inapp_pay_ltv1_pay),</if>
+            <if test="inappPayLtv1PayRoi1 != null">inapp_pay_ltv1_pay_roi1 = VALUES(inapp_pay_ltv1_pay_roi1),</if>
+            <if test="finanCompleNums != null">finan_comple_nums = VALUES(finan_comple_nums),</if>
+            <if test="finanCompleNumsPrice != null">finan_comple_nums_price = VALUES(finan_comple_nums_price),</if>
+            <if test="finanCompleConvertAppCreditRate != null">finan_comple_convert_app_credit_rate = VALUES(finan_comple_convert_app_credit_rate),</if>
+            <if test="convertActiveRate != null">convert_active_rate = VALUES(convert_active_rate),</if>
+            <if test="qappOsKeyActNumsPrice != null">qapp_os_key_act_nums_price = VALUES(qapp_os_key_act_nums_price),</if>
+            <if test="qappOsKeyActNums != null">qapp_os_key_act_nums = VALUES(qapp_os_key_act_nums),</if>
+            <if test="inappPayCost != null">inapp_pay_cost = VALUES(inapp_pay_cost),</if>
+            <if test="appKeyActNums != null">app_key_act_nums = VALUES(app_key_act_nums),</if>
+            <if test="appKeyActNumsPrice != null">app_key_act_nums_price = VALUES(app_key_act_nums_price),</if>
+            <if test="ocpcType != null">ocpc_type = VALUES(ocpc_type),</if>
+            <if test="ocpcTypeName != null">ocpc_type_name = VALUES(ocpc_type_name),</if>
+            <if test="deepOcpcType != null">deep_ocpc_type = VALUES(deep_ocpc_type),</if>
+            <if test="deepOcpcTypeName != null">deep_ocpc_type_name = VALUES(deep_ocpc_type_name),</if>
+            <if test="firstCnvtNums != null">first_cnvt_nums = VALUES(first_cnvt_nums),</if>
+            <if test="deepCnvtNums != null">deep_cnvt_nums = VALUES(deep_cnvt_nums),</if>
+            <if test="firstCnvtValue != null">first_cnvt_value = VALUES(first_cnvt_value),</if>
+            <if test="deepCnvtValue != null">deep_cnvt_value = VALUES(deep_cnvt_value),</if>
+            <if test="assignAdLtv7Pay != null">assign_ad_ltv7_pay = VALUES(assign_ad_ltv7_pay),</if>
+        </trim>
+    </insert>
+
+    <!-- 批量insertOrUpdate方法 -->
+    <insert id="batchInsertOrUpdate" parameterType="java.util.List">
+        INSERT INTO oppo_ad_report_day (
+        <include refid="Insert_Column_List" />
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.ftime}, #{item.ownerId}, #{item.ownerName}, #{item.adGroupId},
+            #{item.adGroupName}, #{item.adId}, #{item.adName}, #{item.appId},
+            #{item.appName}, #{item.click}, #{item.clickPrice}, #{item.clickRate},
+            #{item.convertActive}, #{item.convertActivePrice}, #{item.convertAppCredit},
+            #{item.convertAppCreditPrice}, #{item.convertAppCustom},
+            #{item.convertAppCustomPrice}, #{item.convertAppOrder},
+            #{item.convertAppOrderPrice}, #{item.convertAppPay}, #{item.convertAppPayPrice},
+            #{item.convertDp}, #{item.convertDpPrice}, #{item.convertRegister},
+            #{item.convertRegisterPrice}, #{item.convertRetention},
+            #{item.convertRetentionPrice}, #{item.cost}, #{item.download},
+            #{item.downloadPrice}, #{item.downloadRate}, #{item.dpAppOrderNums},
+            #{item.dpAppOrderPrice}, #{item.dpConvertActivationNums},
+            #{item.dpConvertActivationPrice}, #{item.dpConvertRegisterNums},
+            #{item.dpConvertRegisterPrice}, #{item.dpUdConvertNums},
+            #{item.dpUdConvertPrice}, #{item.ecpm}, #{item.expose}, #{item.extensionFlow},
+            #{item.extensionType}, #{item.flowScene}, #{item.formCnt}, #{item.formPrice},
+            #{item.globalSpecId}, #{item.planId}, #{item.planName}, #{item.quickAppPay},
+            #{item.quickAppPayPrice}, #{item.convertRetentionRate}, #{item.quickAppActNum},
+            #{item.quickAppActCost}, #{item.formPriceRate}, #{item.formKeyActNums},
+            #{item.formKeyActPrice}, #{item.effectConsultNums}, #{item.effectConsultPrice},
+            #{item.wechatFocusNums}, #{item.wechatFocusPrice}, #{item.webPageBuyNums},
+            #{item.webPageBuyPrice}, #{item.callUpNums}, #{item.callUpPrice},
+            #{item.qappQuickLnkNums}, #{item.qappQuickLnkPrice},
+            #{item.dpConvertRetentionNums}, #{item.dpConvertRetentionPrice},
+            #{item.wechatGameRegister}, #{item.wechatGameRegisterPrice},
+            #{item.wechatGamePay}, #{item.wechatGamePayPrice}, #{item.payNums},
+            #{item.payPerPrice}, #{item.wechatGamePayCost}, #{item.firstPayNum},
+            #{item.wechatGameRoi1}, #{item.convertRetention3}, #{item.convertRetention4},
+            #{item.convertRetention5}, #{item.convertRetention6}, #{item.convertRetention7},
+            #{item.convertRetention3Rate}, #{item.convertRetention4Rate},
+            #{item.convertRetention5Rate}, #{item.convertRetention6Rate},
+            #{item.convertRetention7Rate}, #{item.lt7}, #{item.lt7Rate},
+            #{item.registerAppPayRate}, #{item.bookNums}, #{item.cancelBookNums},
+            #{item.bookDownloadNums}, #{item.roi14}, #{item.ltv14}, #{item.cateName},
+            #{item.subCateName}, #{item.thirdCateName}, #{item.quickAppActRate},
+            #{item.assignQappCashLtv1PayRoi1}, #{item.assignQappCashLtv1Pay},
+            #{item.convertDpRate}, #{item.dpAppOrderRate}, #{item.convertPayCost},
+            #{item.appRoi}, #{item.convertPerPayPrice}, #{item.convertPerPayNums},
+            #{item.convertLongRetentionNums}, #{item.convertLongRetentionPrice},
+            #{item.gameAppActNums}, #{item.gameAppActPrice}, #{item.dpConvertRetentionRate},
+            #{item.inappPayLtv1Pay}, #{item.inappPayLtv1PayRoi1}, #{item.finanCompleNums},
+            #{item.finanCompleNumsPrice}, #{item.finanCompleConvertAppCreditRate},
+            #{item.convertActiveRate}, #{item.qappOsKeyActNumsPrice},
+            #{item.qappOsKeyActNums}, #{item.inappPayCost}, #{item.appKeyActNums},
+            #{item.appKeyActNumsPrice}, #{item.ocpcType}, #{item.ocpcTypeName},
+            #{item.deepOcpcType}, #{item.deepOcpcTypeName}, #{item.firstCnvtNums},
+            #{item.deepCnvtNums}, #{item.firstCnvtValue}, #{item.deepCnvtValue},
+            #{item.assignAdLtv7Pay}
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        <include refid="Update_Field_Column_List" />
+    </insert>
+</mapper>

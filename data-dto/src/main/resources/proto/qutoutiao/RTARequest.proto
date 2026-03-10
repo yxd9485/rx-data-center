@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+option java_package = "com.rxzh.data.dto.qutoutiao";
+option java_outer_classname = "RTARequestClass";
+
+message RTARequest {
+  string req_id = 1; //请求ID， 请求唯一标识
+  string slot_id = 2; //当前流量的广告位
+  Device device = 3; //设备相关信息
+  int64 rta_id = 4;//rta_id
+}
+message Device {
+  OSType os = 1; //操作系统
+  repeated DeviceId dev_id = 2; //设备ID
+  string ip = 3; //设备IP
+}
+
+message DeviceId {
+  DeviceIdType type = 1; //设备ID 的类型
+  string id = 2; //设备ID
+  bool is_md5 = 3; //设备ID 是否md5 加密
+  string ver = 4; // CAID 版本号
+};
+
+enum DeviceIdType {
+  DEVID_UNKNOWN = 0;
+  IMEI = 1;
+  IDFA = 2;
+  ANDROIDID = 3;
+  MEID = 4;
+  OAID = 5;
+  TUID = 6;
+  CAID = 7;
+};
+
+
+enum OSType {
+  OS_UNKNOWN = 0;
+  ANDROID = 1;
+  IOS = 2;
+};
+
+

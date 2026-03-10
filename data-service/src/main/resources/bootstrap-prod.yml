@@ -1,0 +1,64 @@
+# prod 环境配置文件
+spring:
+  profiles:
+    active: prod
+  cloud:
+    # nacos 配置信息
+    nacos:
+      server-addr: 172.17.184.207:7737
+      username: rx_prod
+      password: 7gvEdYpnIHrGAE021fHnmciGxZSus4sC
+      discovery:
+        namespace: df0d1aa0-7e04-4ef3-b5a2-cdfb64079c1f
+        group: ${data.tag}
+        register-enabled: true
+        enabled: true
+      config:
+        namespace: df0d1aa0-7e04-4ef3-b5a2-cdfb64079c1f
+        group: RX-APP
+        prefix: ${spring.application.name}
+        file-extension: yml
+        shared-configs:
+          - data-id: application-database.yml
+            group: RX-COMMON
+            refresh: true
+          - data-id: application-common.yml
+            group: RX-COMMON
+            refresh: true
+          - data-id: application-redis.yml
+            group: RX-COMMON
+            refresh: true
+          - data-id: application-mq.yml
+            group: RX-COMMON
+            refresh: true
+
+# dubbo 配置信息
+dubbo:
+  application:
+    name: ${spring.application.name}
+  registry:
+    address: nacos://${spring.cloud.nacos.server-addr}?username=${spring.cloud.nacos.username}&password=${spring.cloud.nacos.password}
+    group: ${data.tag}
+    parameters:
+      namespace: df0d1aa0-7e04-4ef3-b5a2-cdfb64079c1f
+    register: true
+    check: false
+    use-as-metadata-center: false
+    use-as-config-center: false
+  consumer:
+    check: false
+  protocol:
+    id: dubbo
+    name: dubbo
+    port: -1
+  scan:
+    base-packages: com.rxzh.data.manage
+  provider:
+    filter: -validation, logFilter, paramFilter
+  cloud:
+    subscribed-services: data-service
+
+ahas:
+  namespace: ${spring.profiles.active}
+project:
+  name: ${spring.application.name}

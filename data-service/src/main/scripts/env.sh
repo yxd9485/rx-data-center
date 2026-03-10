@@ -1,0 +1,2 @@
+SERVICE_NAME=payment-service
+SERVER_PORT=22103

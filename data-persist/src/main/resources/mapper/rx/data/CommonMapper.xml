@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rxzh.data.persist.dao.rx.data.mapper.CommonMapper">
+    <resultMap id="LinkResultMap" type="com.rxzh.data.persist.vo.LinkInfo">
+        <result column="link_id" property="linkId" />
+        <result column="channel_id" property="channelId" />
+        <result column="product_id" property="productId" />
+        <result column="task_id" property="taskId" />
+        <result column="advertiser_id" property="advertiserId" />
+        <result column="advertiser_space_id" property="advertiserSpaceId" />
+        <result column="rule_id" property="ruleId" />
+        <result column="ctid" property="ctid" />
+    </resultMap>
+
+    <resultMap id="TranResultMap" type="com.rxzh.data.persist.dao.rx.data.model.TransformTypeMapping">
+        <result column="rule_id" property="ruleId" />
+        <result column="product_transform_id" property="productTransformId" />
+        <result column="product_transform_value" property="productTransformValue" />
+        <result column="channel_transform_id" property="channelTransformId" />
+        <result column="channel_transform_value" property="channelTransformValue" />
+    </resultMap>
+
+
+    <resultMap id="ChannelOsResultMap" type="com.rxzh.data.persist.dao.rx.data.model.ChannelOs">
+        <result column="channel_id" property="channelId" />
+        <result column="channel_os_value" property="channelOsValue" />
+        <result column="os" property="os" />
+    </resultMap>
+
+
+    <resultMap id="SelectResultMap" type="com.rxzh.data.persist.dao.rx.data.model.SelectedIntDto">
+        <result column="id" property="id" />
+        <result column="name" property="name" />
+    </resultMap>
+
+
+    <resultMap id="VivoAccessTokenResultMap" type="com.rxzh.data.persist.dao.rx.data.model.VivoConfigDto">
+        <result column="id" property="id" />
+        <result column="access_token" property="accessToken" />
+        <result column="type" property="type" />
+        <result column="uuid" property="uuid" />
+        <result column="source_id" property="sourceId" />
+        <result column="app_name" property="appName" />
+    </resultMap>
+
+
+
+
+    <select id="getAllLinkInfo" resultMap="LinkResultMap">
+        select *
+        from channel_monitor_link
+    </select>
+
+    <select id="getAllTransformMapping" resultMap="TranResultMap">
+        select tpm.*, pc.transform_value product_transform_value, ct.transform_value channel_transform_value
+        from transform_type_mapping tpm
+                 LEFT JOIN product_callback pc ON pc.id = tpm.product_transform_id
+                 LEFT JOIN channel_transform ct ON ct.id = tpm.channel_transform_id
+    </select>
+
+    <select id="getChannelOs" resultMap="ChannelOsResultMap">
+        select * from channel_os
+    </select>
+
+    <select id="getChannelCtid" resultMap="SelectResultMap">
+        select code as id, alisa_code as name from channel_deduction
+    </select>
+
+    <select id="getVivoAccessToken" resultMap="VivoAccessTokenResultMap">
+        select vc.*, ttc.access_token
+        from vivo_config vc
+                 inner join vivo_account_info vai on vai.uuid = vc.uuid
+                 inner join third_token_config ttc on ttc.account_role = vai.parent_id
+        where vc.uuid = #{accoutuuid} limit 1
+    </select>
+
+
+    <select id="queryConversion" resultType="com.rxzh.data.persist.vo.OcpxReportDto">
+        select
+        rc.date,
+        cml.account_id as accountId, c.`name` channelName, p.`name` productName, pc.transform_name as transformName,
+        SUM(rc.conversion) conversion, SUM(rc.conversion_media) conversionMedia
+        from report_channel_hour_conver rc
+        inner join channel_monitor_link cml on rc.linkid = cml.link_id
+        inner join channel c on c.channel_id = cml.channel_id
+        inner join product p on p.id = cml.product_id
+        inner join product_callback pc on pc.product_id = cml.product_id and pc.transform_value = rc.conver_type
+        where cml.account_id = #{accountId} and rc.date = #{date} and (pc.transform_name = '用户当日首次DAU' or pc.transform_name = '新增' )
+        group by rc.linkid
+        ,rc.date
+        ,rc.conver_type
+        limit 1;
+    </select>
+
+    <resultMap id="AccountProductConversionDTOResultMap" type="com.rxzh.data.persist.vo.AccountProductConversionDTO">
+        <result column="link_id" property="linkId" />
+        <result column="product_transform_name" property="productTransformName" />
+        <result column="product_transform_value" property="productTransformValue" />
+        <result column="conversion" property="conversion" />
+    </resultMap>
+
+    <select id="queryProductConversionByAccountAndDate" resultMap="AccountProductConversionDTOResultMap">
+        select rchc.linkid          as link_id,
+               t.product_transform_name,
+               t.product_transform_value,
+               SUM(rchc.conversion) as conversion
+        from report_channel_hour_conver rchc
+                 inner join (
+            -- 子查询目的是查询出账号对应广告主和媒体下的所有回传规则（通过分组去重）
+            select cml.link_id            as link_id,
+                   pc.transform_value     as product_transform_value,
+                   -- pc.transform_name与pc.transform_value一一对应的，用什么聚合函数都可以，为了保证兼容性没用ANY_VALUE()
+                   MAX(pc.transform_name) as product_transform_name
+            from channel_monitor_link cml
+                     left join transform_rule tr on (cml.channel_id = tr.channel_id and cml.product_id = tr.product_id)
+                     left join transform_type_mapping ttm on tr.id = ttm.rule_id
+                     left join product_callback pc on pc.id = ttm.product_transform_id
+            where cml.account_id = #{accountId}
+            group by link_id, transform_value) t
+                            on rchc.linkid = t.link_id and rchc.conver_type = t.product_transform_value
+        where rchc.date = #{date}
+        group by rchc.linkid, rchc.conver_type;
+    </select>
+
+
+
+</mapper>

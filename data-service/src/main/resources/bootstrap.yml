@@ -1,0 +1,45 @@
+
+# bootstrap 通用统一配置
+data:
+  tag: RX
+spring:
+  application:
+    name: data-service
+
+  jackson:
+    # 此配置对Date，DateTime等有效，LocalDate等需要在common-config中进行单独配置
+    date-format: "yyyy-MM-dd HH:mm:ss"
+    time-zone: GMT+8
+    locale: zh
+    default-property-inclusion: non_null
+    serialization:
+      FAIL_ON_EMPTY_BEANS: true
+      WRITE_DATES_AS_TIMESTAMPS: false
+    deserialization:
+      FAIL_ON_UNKNOWN_PROPERTIES: false
+    mapper:
+      USE_GETTERS_AS_SETTERS: true
+      SORT_PROPERTIES_ALPHABETICALLY: true
+# pagehelper 分页相关
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+
+# actuator 关闭服务所需要的
+management:
+  endpoint:
+    shutdown:
+      enabled: true
+  metrics:
+    export:
+      atlas:
+        enabled: false
+    tags:
+      application: ${spring.application.name}
+  endpoints:
+    web:
+      exposure:
+        include: "health, info, shutdown, prometheus"
+server:
+  port: 9010

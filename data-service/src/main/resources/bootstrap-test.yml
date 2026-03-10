@@ -1,0 +1,55 @@
+# dev环境配置文件
+spring:
+  profiles:
+    active: test
+
+  cloud:
+    # nacos配置信息
+    nacos:
+      server-addr: nacos-flight.didatravel.com:8848
+      username: test
+      password: test
+      discovery:
+        namespace: 13656a2e-6f82-403e-bd66-33fbc160c036
+        group: ${data.tag}-TEST
+        register-enabled: true
+      config:
+        group: ${spring.application.name}
+        namespace: 13656a2e-6f82-403e-bd66-33fbc160c036
+        prefix: application
+        file-extension: yml
+        shared-configs:
+          - data-id: application-database.yml
+            group: DIDA-TEST
+            refresh: true
+          - data-id: application-redis.yml
+            group: DIDA-TEST
+            refresh: true
+    sentinel:
+      eager: true
+      transport:
+        dashboard: sentinel-flight.didatravel.com:8080
+
+dubbo:
+  application:
+    name: ${spring.application.name}
+    metadata-type: local
+  registry:
+    address: nacos://nacos-flight.didatravel.com:8848?username=test&password=test
+    group: ${data.tag}-TEST
+    parameters:
+      namespace: 13656a2e-6f82-403e-bd66-33fbc160c036
+    register: true
+    check: false
+    use-as-metadata-center: true
+    use-as-config-center: true
+  consumer:
+    check: false
+  protocol:
+    id: dubbo
+    name: dubbo
+    port: -1
+  scan:
+    base-packages: com.rxzh.payment.manage
+  provider:
+    filter: -validation, logFilter, paramFilter

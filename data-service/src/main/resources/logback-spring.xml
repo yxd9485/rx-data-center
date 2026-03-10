@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration debug="false" scan="false" scanPeriod="60" packagingData="true">
+    <define name="LOG_PATH" class="com.rxzh.data.config.LogPathConfiguration"/>
+    <property name="APP_NAME" value="data-service"/>
+    <property name="PRODUCT_CLICK_TRACK_PATH" value="/data/log/java_web/data-service/productclick"/>
+    <property name="CHANNEL_CALLBACK_PATH" value="/data/log/java_web/data-service/mediaconversion"/>
+
+    <!-- 控制台输出 -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--        <encoder class="com.yomahub.tlog.core.enhance.logback.AspectLogbackEncoder">-->
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %22.22thread %5.5level %30.30logger{30}:%line %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!--日志文件输出的文件名 -->
+            <FileNamePattern>${LOG_PATH}/${APP_NAME}/${APP_NAME}-%d{yyyy-MM-dd}.log.gz</FileNamePattern>
+            <MaxHistory>3650</MaxHistory>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!--        <encoder class="com.yomahub.tlog.core.enhance.logback.AspectLogbackEncoder">-->
+            <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %22.22thread %5.5level %30.30logger{30}:%line %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 异步输出 -->
+    <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <!--    <appender name="ASYNC" class="com.yomahub.tlog.core.enhance.logback.async.AspectLogbackAsyncAppender">-->
+        <!-- 不丢失日志.默认的,如果队列的80%已满,则会丢弃TRACT、DEBUG、INFO级别的日志 -->
+        <discardingThreshold>0</discardingThreshold>
+        <!-- 更改默认的队列的深度,该值会影响性能.默认值为256 -->
+        <queueSize>1024</queueSize>
+        <!-- Copy caller data to event，解决打印行号问题 -->
+        <includeCallerData>true</includeCallerData>
+        <neverBlock>true</neverBlock>
+        <!-- 添加附加的appender,最多只能添加一个 -->
+        <appender-ref ref="FILE"/>
+    </appender>
+
+
+    <appender name="DAY_PRODUCT_CLICK_TRACK_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <File>${PRODUCT_CLICK_TRACK_PATH}/dproductclick.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${PRODUCT_CLICK_TRACK_PATH}/dproductclick.log_%d{yyyy-MM-dd}
+            </fileNamePattern>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>%msg%n</Pattern>
+        </layout>
+    </appender>
+
+    <!--渠道回调日志天-->
+    <appender name="DAY__CHANNEL_CALLBACK_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <File>${CHANNEL_CALLBACK_PATH}/dmediaconversion.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${CHANNEL_CALLBACK_PATH}/dmediaconversion.log_%d{yyyy-MM-dd}
+            </fileNamePattern>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>%msg%n</Pattern>
+        </layout>
+    </appender>
+    <!--渠道回调分钟日志-->
+    <appender name="MINUTE_PRODUCT_CLICK_TRACK_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <File>${PRODUCT_CLICK_TRACK_PATH}/minproductclick.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${PRODUCT_CLICK_TRACK_PATH}/minproductclick.log_%d{yyyy-MM-dd-HH-mm}
+            </fileNamePattern>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>%msg%n</Pattern>
+        </layout>
+    </appender>
+    <!--渠道回调分钟日志-->
+    <appender name="MINUTE_CHANNEL_CALLBACK_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <File>${CHANNEL_CALLBACK_PATH}/minmediaconversion.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${CHANNEL_CALLBACK_PATH}/minmediaconversion.log_%d{yyyy-MM-dd-HH-mm}
+            </fileNamePattern>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>%msg%n</Pattern>
+        </layout>
+    </appender>
+
+    <logger name="com.alibaba.nacos" level="INFO"/>
+
+
+    <logger name="productClickTrack" level="INFO" additivity="false">
+        <appender-ref ref="DAY_PRODUCT_CLICK_TRACK_LOG"/>
+    </logger>
+    <logger name="mediaConversion" level="INFO" additivity="false">
+        <appender-ref ref="DAY__CHANNEL_CALLBACK_LOG"/>
+    </logger>
+
+    <logger name="productClickMinLog" level="INFO" additivity="false">
+        <appender-ref ref="MINUTE_PRODUCT_CLICK_TRACK_LOG"/>
+    </logger>
+    <logger name="mediaConversionMinLog" level="INFO" additivity="false">
+        <appender-ref ref="MINUTE_CHANNEL_CALLBACK_LOG"/>
+    </logger>
+
+    <springProfile name="dev">
+        <root level="DEBUG">
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="ASYNC"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="test">
+        <root level="DEBUG">
+            <appender-ref ref="ASYNC"/>
+        </root>
+    </springProfile>
+    <springProfile name="prod">
+        <root level="DEBUG">
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="ASYNC"/>
+        </root>
+    </springProfile>
+</configuration>
